@@ -47,12 +47,14 @@ reading-log/
 
 The application uses Python standard-library modules such as `sqlite3`, `csv`, `json`, `datetime` and `pathlib`.
 
+The `requirements.txt` file is empty because the application does not require external packages.
+
 ## Installation
 
 1. Clone the repository:
 
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/jarirhellam/reading-log.git
    ```
 
 2. Open the project directory:
@@ -133,6 +135,8 @@ reading_report.csv
 
 The report contains book summaries, reading sessions and reading progress percentages.
 
+The CSV file is saved in the current working directory.
+
 ## Running Tests
 
 The project uses Python's built-in `unittest` framework.
@@ -143,7 +147,15 @@ Run all tests from the project directory:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover database operations, book handling, reading sessions and CSV report generation.
+The test suite contains seven tests covering:
+
+- Adding and retrieving books.
+- Listing books.
+- Handling books that do not exist.
+- Recording reading sessions.
+- Rejecting invalid page counts.
+- Preventing reading sessions that exceed the total number of book pages.
+- Exporting CSV reports.
 
 ## Database
 
@@ -154,4 +166,4 @@ The application uses SQLite with two tables:
 
 Each reading session is linked to a book through its `book_id`.
 
-SQL queries use parameterized values to prevent SQL injection.
+SQL queries use parameterized values with placeholders (`?`) to prevent SQL injection.
