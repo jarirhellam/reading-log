@@ -42,6 +42,21 @@ class TestReadingLog(unittest.TestCase):
         with self.assertRaises(BookNotFoundError):
             self.log.get_book(999)
 
+    def test_add_book_rejects_invalid_pages(self):
+        with self.assertRaises(ValueError):
+            self.log.add_book("The Hobbit", "J.R.R. Tolkien", 0)
+
+        with self.assertRaises(ValueError):
+            self.log.add_book("The Hobbit", "J.R.R. Tolkien", -10)
+
+    def test_log_rejects_more_pages_than_book(self):
+        book = self.log.add_book("The Hobbit", "J.R.R. Tolkien", 310)
+
+        with self.assertRaises(ValueError):
+            self.log.log(book.id, 400)
+
+        self.assertEqual(self.log.pages_read(book.id), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
