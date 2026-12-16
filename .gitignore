@@ -1,21 +1,5 @@
-# Virtual environments
 .venv/
-venv/
-
-# Python cache files
 __pycache__/
-*.py[cod]
-
-# Local settings
 settings.json
-
-# SQLite databases
 *.db
-
-# IDE files
-.idea/
-.vscode/
-
-# Operating system files
-.DS_Store
-Thumbs.db
+reading_report.csv
